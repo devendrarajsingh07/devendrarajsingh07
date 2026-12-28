@@ -1,108 +1,40 @@
-# Config details for Devendra Raj Singh
 username: "devendrarajsingh07"
 name: "Devendra Raj Singh"
-role: "AI/ML & Full-Stack Developer"
 email: "devendrarajsingh2005@gmail.com"
 website: "devendrarajsingh.netlify.app"
 linkedin: "linkedin.com/in/devendra-raj-singh"
 
-# Banner + intro
-banner_subtitle: "AI / ML · FULL-STACK · KIIT ’28"
-tagline: "AI/ML engineer in the making · full-stack builder"
-intro: "I build practical AI systems and the full-stack products around them — retrieval pipelines, digital twins and data tools that show their sources."
+intro: "I'm a third-year B.Tech CSE (AI & ML) student at KIIT, Bhubaneswar, building AI products end to end, from the model to the interface. I was a research intern at NoonRay Energy, working on battery electrochemistry, and I'm a cadet in the NCC Naval Wing, which explains the ship."
+stack: "Languages: Python, TypeScript, JavaScript, Java, C, SQL. Machine learning: PyTorch, OpenCV, YOLOv8, Hugging Face Transformers. Shipping: Docker, Git. Interfaces: React, Next.js, Vite. Services: FastAPI, Node.js, Express. Data: PostgreSQL, SQLite, Redis, Qdrant."
 
-# "Tech stack & latest builds" section
-exploring:
-  - "Retrieval-augmented generation and source-grounded answers"
-  - "Digital twins and predictive systems"
-  - "Computer vision for real-time safety analytics"
-  - "Responsible AI: verifiable, traceable outputs"
-
-# Tech stack orbit: app-icon tiles on two counter-rotating rings.
-# Slugs come from scripts/brand_icons.json (Simple Icons, CC0). To add one,
-# copy its entry from simpleicons.org into that file.
-orbit:
-  inner: [python, typescript, react, fastapi, pytorch, postgresql]
-  outer: [javascript, nextdotjs, nodedotjs, express, vite, opencv, ultralytics, huggingface, redis, qdrant, docker, git]
-
-# Repo shown in the "Latest project" stats cell (repo name only)
-pinned_repo: "AI-Powered-Subscription-Recurring-Payment-Manager"
-
-# Shared colours for the banner, cards and icons
-palette:
-  background: "#0c1330"
-  accent: "#2563eb"
-  cyan: "#0ea5e9"
-  text: "#e7f0ff"
-  muted: "#cfdcf5"
-  chip: "#13204a"
-  border: "#2d3c68"
-
-# Neofetch panel details
-os: "B.Tech CSE (AI & ML) @ KIIT"
-runtime: "Python 3.12 · TypeScript"
-editor: "VS Code · Cursor · Jupyter"
-languages: "Python · TypeScript · JavaScript · Java · C · SQL"
-ai_ml: "PyTorch · OpenCV · YOLOv8 · RAG · Transformers"
-web_dev: "Next.js · React · Vite · FastAPI · Express"
-databases: "PostgreSQL · SQLite · Redis · Qdrant"
-focus: "Digital Twins · Computer Vision · Responsible AI"
-
-# Projects listed under "Latest builds" (newest first). Optional: demo
+# The first project gets the large scene; the rest follow in order.
 projects:
   - name: "SubTrack"
-    area: "AI finance"
-    date: "Oct 2026"
-    tech: "React 19 · TypeScript · Vite · FastAPI · PostgreSQL"
-    desc: "An AI-assisted subscription and recurring-payment manager: imports INR bank statements, detects subscriptions and bills, tracks renewals and budgets, and verifies every figure the assistant quotes."
-    github: "https://github.com/devendrarajsingh07/AI-Powered-Subscription-Recurring-Payment-Manager"
+    scene: "subtrack"
+    desc: "Finds the subscriptions, bills and renewals hiding in a bank statement, then checks every figure its assistant quotes against the actual charges. Built with React 19, TypeScript, FastAPI and PostgreSQL."
+    repo: "AI-Powered-Subscription-Recurring-Payment-Manager"
     demo: "https://ai-powered-subscription-recurring-p.vercel.app"
+  - name: "BillingPro"
+    scene: "billingpro"
+    desc: "Billing for many businesses on one platform: invoices, inventory, payments and role-based access. React 19, Express, SQLite."
+    repo: "billingpro-saas"
   - name: "DocuMind"
-    area: "RAG"
-    date: "Oct 2026"
-    tech: "Next.js 15 · Express · FastAPI · PostgreSQL · Qdrant · Redis"
-    desc: "A three-service PDF workspace with OCR and layout extraction, searchable chunks, and RAG answers grounded in source citations."
-    github: "https://github.com/devendrarajsingh07/Pdf-with-Ai-Rag"
+    scene: "documind"
+    desc: "Ask questions of your PDFs and get answers that cite their sources. Next.js, FastAPI, Qdrant."
+    repo: "Pdf-with-Ai-Rag"
   - name: "Traceable"
-    area: "Data trust"
-    date: "Sep 2026"
-    tech: "React · Vite · FastAPI · PostgreSQL · D3"
-    desc: "Impact reporting for small nonprofits that merges messy program files, keeps fuzzy matches under human review, and traces every reported number to its source records."
-    github: "https://github.com/devendrarajsingh07/Traceable-impact-reporting-"
+    scene: "traceable"
+    desc: "Turns a nonprofit's messy files into impact numbers you can trace back to the source record. React, FastAPI, D3."
+    repo: "Traceable-impact-reporting-"
   - name: "Human Digital Twin"
-    area: "Digital twin"
-    date: "Sep 2026"
-    tech: "Next.js 15 · React 19 · FastAPI · Three.js · PostgreSQL"
-    desc: "A continuously learning student wellness twin with 3D visualization, forecasting, what-if simulation, and fidelity tracking."
-    github: "https://github.com/devendrarajsingh07/Human-Digital-Twin0.1"
+    scene: "digital-twin"
+    desc: "A 3D model of a student's wellbeing that forecasts, runs what-ifs and learns from what really happened. Next.js, Three.js, FastAPI."
+    repo: "Human-Digital-Twin0.1"
   - name: "MGHSIS"
-    area: "SIH 2026"
-    date: "Aug 2026"
-    tech: "Next.js 16 · FastAPI · PostgreSQL · Redis · Python"
-    desc: "A local-first mass-gathering safety platform combining wearable telemetry, crowd analytics, risk prediction, and a venue digital twin."
-    github: "https://github.com/devendrarajsingh07/SIH2026-MGHSIS."
-  - name: "BillingPro SaaS"
-    area: "SaaS"
-    date: "Aug 2026"
-    tech: "React 19 · Node.js · Express · SQLite · Docker"
-    desc: "A multi-tenant billing and ERP platform with invoicing, inventory, payments, RBAC, subscriptions, and reporting."
-    github: "https://github.com/devendrarajsingh07/billingpro-saas"
-
-# Neofetch panel colours (matched to the banner palette)
-theme:
-  background: "#0c1330"
-  header: "#13204a"
-  foreground: "#8ea2c8"
-  title: "#38bdf8"
-  label: "#7dd3fc"
-  value: "#e7f0ff"
-  cursor: "#2563eb"
-  ansi_colors:
-    - "#0a0f1e"
-    - "#f87171"
-    - "#4ade80"
-    - "#facc15"
-    - "#2563eb"
-    - "#a78bfa"
-    - "#22d3ee"
-    - "#e7f0ff"
+    scene: "mghsis"
+    desc: "Crowd safety for large events, combining wearables, CCTV analytics and a venue twin. Built for Smart India Hackathon 2026."
+    repo: "SIH2026-MGHSIS."
+  - name: "AI Battery Fast Charging"
+    scene: "battery"
+    desc: "A reinforcement-learning agent that picks the charging current minute by minute, on a simulated lithium-ion cell. From my NoonRay internship."
+    repo: "AI_Battery_Fast_Charging"

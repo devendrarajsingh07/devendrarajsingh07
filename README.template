@@ -1,130 +1,18 @@
-<!-- Generated file: do not edit README.md directly. Edit README.template and config.yml, then run scripts/build_readme.py. -->
+<!-- Generated file. Edit README.template and config.yml, then run scripts/build_readme.py. -->
+{%- set gh = "https://github.com/" ~ username ~ "/" %}
+{%- macro strip(name, href, alt, width="100%") -%}
+<a href="{{ href }}"><picture><source media="(max-width: 640px)" srcset="assets/sky/{{ name }}-m.svg"><img src="assets/sky/{{ name }}.svg" width="{{ width }}" align="top" alt="{{ alt }}"></picture></a>
+{%- endmacro %}
+{%- set site = "https://" ~ website %}
+{%- set lead = projects[0] %}
 
-<!--Banner-->
-<p align="center">
-  <img src="assets/banner.svg" width="100%" alt="{{ name }} — {{ role }}" />
-</p>
-
-<!--Profile panel-->
-<img align="right" width="42%" src="assets/neofetch_panel.svg" alt="Developer profile at a glance" />
-
-<!--Header-->
-# Hi, I'm {{ name.split()[0] }}! 👋
-*{{ tagline }}*
-<br />
-
-<!--Intro-->
-<p align="left">{{ intro }}</p>
-
-- 🎓 B.Tech CSE (AI & ML) at **KIIT**, Bhubaneswar — Class of 2028
-- 🔋 Research internship at **NoonRay Energy Pvt. Ltd.** in battery electrochemistry ([AI Battery Fast Charging](https://github.com/{{ username }}/AI_Battery_Fast_Charging))
-- 🚀 Currently building **[{{ projects[0].name }}]({{ projects[0].github }})**{% if projects[0].demo %} — try the [live demo]({{ projects[0].demo }}){% endif %}
-- 🏁 Smart India Hackathon 2026 build: **[MGHSIS](https://github.com/{{ username }}/SIH2026-MGHSIS.)**
-- ⚓ NCC Naval Wing cadet with a Grade B certificate
-- 🤝 Open to internships, collaborations and ambitious product ideas
-- 💻 Visit my [Portfolio](https://{{ website }}) for more about me
-
-<!--Profile views-->
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username={{ username }}&label=Profile%20views&color={{ palette.accent | replace('#', '') }}&style=for-the-badge" alt="Profile views" />
-</p>
-
----
-
-<!--Tech stack & latest builds-->
-<h2 align="center">Tech stack & latest builds</h2>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack_orbit_dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stack_orbit_light.svg">
-  <img align="left" width="46%" alt="Tech stack: Python, TypeScript, React, FastAPI, PyTorch, PostgreSQL, JavaScript, Next.js, Node.js, Express, Vite, OpenCV, YOLOv8, Hugging Face Transformers, Redis, Qdrant, Docker, Git" src="assets/stack_orbit_dark.svg">
-</picture>
-
-<h3 align="left">Currently exploring</h3>
-<ul align="left">
-{%- for item in exploring %}
-  <li>{{ item }}</li>
-{%- endfor %}
-</ul>
-
-<h3 align="left">Latest builds</h3>
-<ul align="left">
-{%- for p in projects %}
-  <li><a href="{{ p.github }}"><b>{{ p.name }}</b></a> — {{ p.area }} · {{ p.date }}{% if p.demo %} · <a href="{{ p.demo }}">live demo</a>{% endif %}</li>
-{%- endfor %}
-</ul>
-<br clear="left" />
-<br />
-
-<!--Stats table-->
-<h2 align="center">📊 GitHub Stats 📊</h2>
-
-<table width="100%">
-  <tr>
-    <td width="50%">
-      <h3 align="center"><strong>GitHub Stats</strong></h3>
-      <p align="center">
-        <a href="https://github.com/{{ username }}">
-          <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username={{ username }}&theme=tokyonight" alt="GitHub stats" width="100%" />
-        </a>
-      </p>
-    </td>
-    <td width="50%">
-      <h3 align="center"><strong>Streak Stats</strong></h3>
-      <p align="center">
-        <a href="https://github.com/{{ username }}">
-          <img src="https://streak-stats.demolab.com?user={{ username }}&hide_border=true&background=30,0C1330,1E3A8A&ring=38BDF8&fire=38BDF8&currStreakLabel=38BDF8&currStreakNum=E7F0FF&sideNums=E7F0FF&sideLabels=CFDCF5&dates=8EA2C8&stroke=2D3C68" alt="GitHub streak" width="100%" />
-        </a>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <h3 align="center"><strong>Latest Project</strong></h3>
-      <p align="center">
-        <a href="{{ projects[0].github }}">
-          <img src="assets/latest_project.svg" alt="Latest project: {{ projects[0].name }}" width="100%" />
-        </a>
-      </p>
-    </td>
-    <td width="50%">
-      <h3 align="center"><strong>Languages</strong></h3>
-      <p align="center">
-        <a href="https://github.com/{{ username }}?tab=repositories">
-          <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username={{ username }}&theme=tokyonight" alt="Repositories per language" width="100%" />
-        </a>
-      </p>
-    </td>
-  </tr>
-</table>
-<br />
-
-<!--Contribution graph-->
-<h2 align="center">📈 Contribution Graph 📈</h2>
-<p align="center">
-  <a href="https://github.com/{{ username }}">
-    <img src="https://ghchart.rshah.org/{{ palette.accent | replace('#', '') }}/{{ username }}" alt="{{ name }}'s GitHub contribution calendar" width="100%" />
-  </a>
-</p>
-
----
-
-<!--Thought of the day (random quote per page load, no bot commits)-->
-<h2 align="center">🌟 Thought of the Day 🌟</h2>
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random developer quote" />
-</p>
-
-<!--Connect-->
-<h2 align="center">🤝 Connect With Me 🤝</h2>
-<p align="center">
-  <a href="mailto:{{ email }}"><img src="assets/icons/email.svg" width="50" height="50" alt="Email {{ email }}" /></a>&nbsp;
-  <a href="https://{{ linkedin }}"><img src="assets/icons/linkedin.svg" width="50" height="50" alt="LinkedIn" /></a>&nbsp;
-  <a href="https://{{ website }}"><img src="assets/icons/portfolio.svg" width="50" height="50" alt="Portfolio" /></a>&nbsp;
-  <a href="https://github.com/{{ username }}"><img src="assets/icons/github.svg" width="50" height="50" alt="GitHub" /></a>
-</p>
-
-<!--Footer-->
-<p align="center">
-  <img src="assets/footer_wave.svg" width="100%" alt="" />
-</p>
+<p><a href="{{ site }}"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/hero-still.svg"><img src="assets/sky/hero.svg" width="100%" align="top" alt="{{ name }}. I build AI systems that show their sources."></picture></a>
+{{- strip("intro", site, intro) }}
+{{- strip("email", "mailto:" ~ email, "Email me", "25%") }}
+{{- strip("linkedin", "https://" ~ linkedin, "LinkedIn", "50%") }}
+{{- strip("portfolio", site, "Portfolio", "25%") }}
+{{- strip(lead.scene, lead.demo, lead.name ~ ". " ~ lead.desc) }}
+{{- strip("demo", lead.demo, "Try the live demo of " ~ lead.name, "50%") }}
+{{- strip("code", gh ~ lead.repo, "Read the code for " ~ lead.name, "50%") }}
+{%- for p in projects[1:] %}{{ strip(p.scene, gh ~ p.repo, p.name ~ ". " ~ p.desc) }}{% endfor %}
+{{- strip("stack", gh | trim("/") ~ "?tab=repositories", stack) }}</p>
