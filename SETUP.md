@@ -1,34 +1,40 @@
 # Profile maintenance
 
-The public profile in `README.md` is generated from `README.template` and
-`config.yml`. Profile updates are built locally and committed manually.
+`README.md` is a stack of edge-to-edge SVG strips in `assets/sky/` that join
+into one night sky. Everything is built locally and committed by hand; there
+are no scheduled jobs.
 
-## Update the content
+## Change the text or projects
 
-1. Edit personal details, technology labels, or featured projects in
-   `config.yml`.
-2. Edit the page structure in `README.template`.
-3. Replace `assets/photo.jpg` when the portrait changes.
-4. Run the build locally:
+1. Edit `config.yml` (intro, links, projects).
+2. Rebuild:
 
    ```bash
    python -m pip install -r requirements.txt
-   python scripts/build_readme.py
+   python scripts/film/sky.py       # draws the strips
+   python scripts/build_readme.py   # writes README.md
    ```
 
-5. Review both the generated `README.md` and SVG assets before committing.
+3. Check the page, then commit.
 
-## Manual updates only
+Each strip has a desktop version and a `-m` version for phones.
 
-The automatic profile-update workflow has been removed. There are no scheduled
-builds or GitHub Actions bot commits. The local build script only writes files;
-it does not commit or push them.
+## Change the tech stack
 
-Edit `README.template` and `config.yml` for lasting changes: running the local
-build will overwrite `README.md`. The banner, neofetch panel, tech-stack orbit
-(dark and light), latest-project card, contact icons and footer wave are all
-regenerated from `config.yml` on every build. The banner embeds `assets/photo.jpg`.
+Edit `scripts/film/tools.py`. A new tool needs a logo in `scripts/film/logos/`
+(from simpleicons.org), a colour in `icons.py`, and a render:
+`python icons.py 320 64 <name>`. Update `stack` in `config.yml` too, since it
+is the text screen readers use.
 
-The stats, streak, languages, activity graph and quote cards are
-third-party image services. If one of them stops responding, remove or swap
-its block in `README.template`.
+## Re-film the footage
+
+Only needed to change the sea, sky or project images. From `scripts/film/`:
+
+```bash
+gcc -O3 -march=native -ffast-math sea.c -o sea -lm
+python hero.py       # opening loop
+python scenes.py     # project screens, from stills/<scene>.png
+python closing.py    # closing shot
+```
+
+The typeface is Archivo (SIL Open Font License, in `scripts/film/fonts/`).
