@@ -17,6 +17,11 @@ are no scheduled jobs.
 
 3. Check the page, then commit.
 
+The stats, streak and contribution graph are live images from third-party
+services, coloured to match the sky (`#050d17`). If one stops responding,
+remove or swap its image in `README.template`. The language counts are set by
+hand in `config.yml`.
+
 Each strip has a desktop version and a `-m` version for phones.
 
 ## Change the tech stack
