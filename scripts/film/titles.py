@@ -17,6 +17,7 @@ def line(f,t,size,x,y,fill,track=0,anchor=0):
     return f'<g fill="{fill}">'+"".join(f'<path transform="translate({x+a:.1f} {y})" d="{d}"/>' for a,d in g if d)+"</g>"
 b64=lambda p:base64.b64encode(open(p,"rb").read()).decode()
 big,mid,reg,semi=font(640,125),font(480,112),font(400,105),font(620,105)
+ROLE,TAGLINE="AI/ML & Full-Stack Developer","I build AI systems that show their sources"
 def title_card(src,mime,still=False):
     W,H=1280,536;L=[];i=0
     for t,y in (("DEVENDRA",146),("RAJ SINGH",232)):
@@ -24,7 +25,7 @@ def title_card(src,mime,still=False):
         for k,(x,d) in enumerate(g):
             if d:
                 L.append(f'<g transform="translate({70+x:.1f} {y})"><path class="l" style="animation-delay:{1.5+i*.055:.2f}s;--d:{(k-3.5)*13:.0f}px" d="{d}"/></g>');i+=1
-    sub=line(mid,"I build AI systems that show their sources",25,73,281,"#f3dcc2",.2)
+    sub=line(font(600,115),ROLE,30,72,284,"#ffd3a6",.2)+line(mid,TAGLINE,22,72,320,"#f3dcc2",.2)
     css="" if still else """<style>
 .l{animation:in 1.7s cubic-bezier(.16,.8,.24,1) backwards}
 .s{animation:fade 1.6s ease-out 3.1s backwards}
@@ -36,4 +37,4 @@ def title_card(src,mime,still=False):
 @media(prefers-reduced-motion:reduce){.l,.s{animation:none}.t,.b{display:none}}
 </style>"""
     bars="" if still else f'<rect class="t" width="{W}" height="269"/><rect class="b" y="267" width="{W}" height="269"/>'
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Devendra Raj Singh. I build AI systems that show their sources.">{css}<rect width="{W}" height="{H}" fill="#0b1c2c"/><image width="{W}" height="{H}" href="data:{mime};base64,{b64(src)}"/><g fill="#fff7ea">{"".join(L)}</g><g class="s">{sub}</g>{bars}</svg>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Devendra Raj Singh, AI/ML and Full-Stack Developer. I build AI systems that show their sources.">{css}<rect width="{W}" height="{H}" fill="#0b1c2c"/><image width="{W}" height="{H}" href="data:{mime};base64,{b64(src)}"/><g fill="#fff7ea">{"".join(L)}</g><g class="s">{sub}</g>{bars}</svg>')

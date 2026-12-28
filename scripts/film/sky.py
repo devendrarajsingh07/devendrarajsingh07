@@ -1,7 +1,7 @@
 """Builds the README as edge-to-edge strips that join into one night sky."""
 import os,random,math,cv2,numpy as np,yaml
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-from titles import line,glyphs,title_card,reg,semi,b64
+from titles import line,glyphs,title_card,big,mid as mid_,reg,semi,b64
 from tools import G
 BG="#050d17";OUT="../../assets/sky/";os.makedirs(OUT,exist_ok=True)
 CSS="""<style>.w{animation:w 4s ease-in-out infinite}@keyframes w{0%,100%{opacity:.95}50%{opacity:.12}}
@@ -58,7 +58,7 @@ def hero():
     q=s.index('href="data:image/webp')+6;e=s.index('"',q);open(OUT+"hero-still.svg","w").write(s[:q]+"data:image/jpeg;base64,"+b64("renders/hero-still.jpg")+s[e:])
 CFG=yaml.safe_load(open("../../config.yml"));INTRO=CFG["intro"]
 def build():
-    hero();cfg=yaml.safe_load(open("../../config.yml"))["projects"]
+    hero();cfg=CFG["projects"]
     for sfx,W in(("",860),("-m",430)):
         M=W==430;X=24 if M else 56;S=17 if M else 19
         a,y=para(reg,INTRO,S,X,40,W-2*X,TXT);H=round(y+26)
@@ -81,11 +81,12 @@ def build():
                 for q in nl:t+=line(semi,q,25,tx,y,"#fff7ea");y+=31
                 for q in ls:t+=line(reg,q,17,tx,y,DIM);y+=25.5
                 save(k+sfx,W,H,stars(W,H,40+n,((sx,8,sx+sw,sh),(tx,(H-th)/2-8,tx+tw,y)),dens=1.7)+meteors(W,H,40+n,2)+scene(k,sx,10,sw,sh,0)+t)
-        stack(sfx,W,M)
+        stack(sfx,W,M);exploring(sfx,W,M,X);heading("graph","Contribution graph",sfx,W,M);quotes(sfx,W,M,X);heading("connect","Connect with me",sfx,W,M);connect(sfx,W,M);closing(sfx,W,M)
+    languages()
 def stack(sfx,W,M):
     tools=[(n,t) for row in G for n,t in row]
     rows=[[g] for g in(tools[0],tools[1],tools[2],tools[3],tools[4],tools[5])] if M else G
-    CW,Z=(98,66) if M else (134,84);o=[];av=[];y=62;n=0
+    CW,Z=(96,40) if M else (124,50);o=[];av=[];y=46;n=0
     for row in rows:
         chunks=[]
         for name,t in row:chunks.append((name,t))
@@ -93,20 +94,55 @@ def stack(sfx,W,M):
         lines=[[l] if isinstance(l,tuple) else l for l in lines]
         for ln in lines:
             x=(W-sum(len(t) for _,t in ln)*CW)/2;lab=any(q for q,_ in ln)
-            if not lab:y-=26
+            if not lab:y-=24
             for name,t in ln:
-                if name:av.append((x+len(t)*CW/2-75,y-14,x+len(t)*CW/2+75,y+10));o.append(line(reg,name,19,x+len(t)*CW/2,y+4,"#a9bfcc",0,.5))
+                if name:av.append((x+len(t)*CW/2-75,y-14,x+len(t)*CW/2+75,y+10));o.append(line(reg,name,17,x+len(t)*CW/2,y+4,"#a9bfcc",0,.5))
                 for f,label in t:
                     i=cv2.imread(f"renders/icons/{f}.png",-1);a=np.argwhere(i[...,3]>8);(tp,l),(b,r)=a.min(0),a.max(0)+1;i=i[tp:b,l:r]
                     s=Z*2/max(i.shape[:2]);i=cv2.resize(i,None,fx=s,fy=s,interpolation=cv2.INTER_AREA);h,w=i.shape[:2];cv2.imwrite("t.webp",i,[cv2.IMWRITE_WEBP_QUALITY,90]);cx=x+CW/2
-                    o.append(f'<image x="{cx-w/4:.1f}" y="{y+22+(Z-h/2)/2:.1f}" width="{w/2}" height="{h/2}" href="data:image/webp;base64,{b64("t.webp")}"/>'+line(semi,label,16 if M else 18,cx,y+22+Z+26,"#fff7ea",0,.5));av.append((x,y+18,x+CW,y+Z+52));x+=CW;n+=1
-            y+=Z+(98 if M else 108)
+                    o.append(f'<image x="{cx-w/4:.1f}" y="{y+22+(Z-h/2)/2:.1f}" width="{w/2}" height="{h/2}" href="data:image/webp;base64,{b64("t.webp")}"/>'+line(semi,label,14.5 if M else 15.5,cx,y+20+Z+22,"#fff7ea",0,.5));av.append((x,y+18,x+CW,y+Z+52));x+=CW;n+=1
+            y+=Z+(84 if M else 90)
     assert n==22
-    # closing shot: the sea and the ship, dissolving upward into the sky
-    im=cv2.imread("renders/closing.jpg")[960:];ph=round(W*im.shape[0]/1290) if not M else 300
-    if M:im=im[:, 645-365:645+365];ph=round(W*im.shape[0]/730)
-    top=y-60;H=round(top+ph);cv2.imwrite("t.jpg",im,[1,86])
-    save("stack"+sfx,W,H,f'<defs><linearGradient id="u" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="v"><rect y="{top}" width="{W}" height="{ph}" fill="url(#u)"/></mask></defs><image mask="url(#v)" y="{top}" width="{W}" height="{ph}" href="data:image/jpeg;base64,{b64("t.jpg")}"/>'+stars(W,H,90,av,dens=1.2,y1=top+ph*.5)+meteors(W,H,90,4,top+ph*.35)+"".join(o))
+    H=round(y-18);save("stack"+sfx,W,H,stars(W,H,90,av,dens=1.3)+meteors(W,H,90,3)+"".join(o))
+def head(t,W,M,x=None):return line(semi,t,23 if M else 26,x if x is not None else W/2,44,"#fff7ea",0,0 if x is not None else .5)
+def exploring(sfx,W,M,X):
+    S,y,o=(17,82,[]) if M else (18,90,[])
+    for t in CFG["exploring"]:
+        ls=wrap(reg,t,S,W-2*X-22);o.append(f'<circle cx="{X+5}" cy="{y-S*.33:.1f}" r="3.2" fill="{WARM}"/>')
+        for l in ls:o.append(line(reg,l,S,X+22,y,DIM));y+=S*1.45
+        y+=S*.4
+    H=round(y+16);save("exploring"+sfx,W,H,stars(W,H,120,((X-4,16,W-X,y),),dens=1.4)+meteors(W,H,120,2)+head("Currently exploring",W,M,X)+"".join(o))
+def heading(name,t,sfx,W,M):
+    w=width(semi,t,26)/2+10;save(name+sfx,W,74,stars(W,74,sum(map(ord,name)),((W/2-w,16,W/2+w,56),),dens=1.5)+head(t,W,M))
+def languages():
+    """Sits beside the 535 x 245 stats card at 37.5% to its 62.5%, so the heights match."""
+    W=320;H=round(W*(.625/.375)*(245/535),3);L=CFG["languages"];n=sum(q["repos"] for q in L);R,cx,cy=52,82,136;C=2*math.pi*R;a=0;o=[]
+    for q in L:
+        f=q["repos"]/n;o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{q["color"]}" stroke-width="17" stroke-dasharray="{max(0,C*f-2.5):.2f} {C:.2f}" transform="rotate({a*360-90:.2f} {cx} {cy})"/>');a+=f
+    y=cy-(len(L)-1)*13+5
+    for q in L:o.append(f'<circle cx="172" cy="{y-5:.1f}" r="5" fill="{q["color"]}"/>'+line(reg,q["name"],15,186,y,"#b3c4d1")+line(semi,str(q["repos"]),15,296,y,"#fff7ea",0,1));y+=26
+    save("languages",W,H,stars(W,H,130,((10,4,312,H-6),),dens=1.5)+line(semi,"Languages by repo",17,20,25,"#fff7ea")+"".join(o))
+def quotes(sfx,W,M,X):
+    S=21 if M else 26;Q=CFG["quotes"];D=10*len(Q);p=100/len(Q);o=[];mx=0
+    for i,q in enumerate(Q):
+        ls=wrap(mid_,"\u201c"+q["text"]+"\u201d",S,W-2*X);y=100;t=""
+        for l in ls:t+=line(mid_,l,S,W/2,y,"#fff7ea",0,.5);y+=S*1.4
+        t+=line(reg,q["by"],16,W/2,y+4,WARM,0,.5);mx=max(mx,y+4);o.append(f'<g class="q{" f" if i==0 else ""}" style="animation-delay:{i*10-1}s">{t}</g>')
+    H=round(mx+34);css=f'<style>.q{{opacity:0;animation:q {D}s linear infinite}}@keyframes q{{0%{{opacity:0}}{p*.07:.2f}%{{opacity:1}}{p*.93:.2f}%{{opacity:1}}{p:.2f}%,100%{{opacity:0}}}}@media(prefers-reduced-motion:reduce){{.q{{animation:none}}.f{{opacity:1}}}}</style>'
+    save("quote"+sfx,W,H,css+stars(W,H,140,((X,14,W-X,H-20),),dens=1.5)+meteors(W,H,140,2)+head("Thought of the day",W,M)+"".join(o))
+ICON=dict(mail='<rect x="-11" y="-8" width="22" height="16" rx="2.5"/><path d="M-10.5-6.5 0 2l10.5-8.5"/>',
+ web='<circle r="11"/><ellipse rx="4.8" ry="11"/><path d="M-11 0h22"/>',code='<path d="M-5-7l-7 7 7 7M5-7l7 7-7 7"/>')
+def connect(sfx,W,M):
+    w=W/4
+    for i,(n,t,k) in enumerate((("c-email","Email","mail"),("c-linkedin","LinkedIn",None),("c-portfolio","Portfolio","web"),("c-github","GitHub","code"))):
+        c=w/2;g=f'<g transform="translate({c} 34)" fill="none" stroke="{WARM}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</g>' if k else line(big,"in",19,c,41,WARM,0,.5)
+        save(n+sfx,w,102,stars(w,102,150+i,((c-46,2,c+46,94),),dens=1.4)+f'<circle cx="{c}" cy="34" r="24" fill="#0c1c2b" stroke="{WARM}" stroke-opacity=".45"/>'+g+line(semi,t,14.5 if M else 15.5,c,82,"#fff7ea",0,.5))
+def closing(sfx,W,M):
+    """The ship sails off, dissolving upward into the sky."""
+    im=cv2.imread("renders/closing.jpg")[960:];sc=1290
+    if M:im=im[:,280:1010];sc=730
+    H=round(W*im.shape[0]/sc);cv2.imwrite("t.jpg",im,[1,86])
+    save("closing"+sfx,W,H,f'<defs><linearGradient id="u" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#fff"/></linearGradient><mask id="v"><rect width="{W}" height="{H}" fill="url(#u)"/></mask></defs><image mask="url(#v)" width="{W}" height="{H}" preserveAspectRatio="none" href="data:image/jpeg;base64,{b64("t.jpg")}"/>'+stars(W,H,160,(),dens=1.4,y1=H*.5)+meteors(W,H,160,3,H*.45))
 if __name__=="__main__":
     build()
     for f in("t.webp","t.jpg"):
