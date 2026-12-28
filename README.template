@@ -6,7 +6,7 @@
 {%- set site = "https://" ~ website %}
 {%- set lead = projects[0] %}
 
-<p><a href="{{ site }}"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/hero-still.svg"><img src="assets/sky/hero.svg" width="100%" align="top" alt="{{ name }}. I build AI systems that show their sources."></picture></a>
+<p><a href="{{ site }}"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/sky/hero-still.svg"><img src="assets/sky/hero.svg" width="100%" align="top" alt="{{ name }}, AI/ML and Full-Stack Developer. I build AI systems that show their sources."></picture></a>
 {{- strip("intro", site, intro) }}
 {{- strip("email", "mailto:" ~ email, "Email me", "25%") }}
 {{- strip("linkedin", "https://" ~ linkedin, "LinkedIn", "50%") }}
@@ -15,4 +15,18 @@
 {{- strip("demo", lead.demo, "Try the live demo of " ~ lead.name, "50%") }}
 {{- strip("code", gh ~ lead.repo, "Read the code for " ~ lead.name, "50%") }}
 {%- for p in projects[1:] %}{{ strip(p.scene, gh ~ p.repo, p.name ~ ". " ~ p.desc) }}{% endfor %}
-{{- strip("stack", gh | trim("/") ~ "?tab=repositories", stack) }}</p>
+{%- set me = "https://github.com/" ~ username %}
+{%- set repos = me ~ "?tab=repositories" %}
+{{- strip("stack", repos, stack) }}
+{{- strip("exploring", site, "Currently exploring: " ~ exploring | join(". ")) -}}
+<a href="{{ me }}"><img src="https://gh-readme-profile.vercel.app/api?username={{ username }}&title=GitHub%20stats&bg_color=050d17&title_color=fff7ea&text_color=b3c4d1&icon_color=ffc58f&border_color=050d17&border_width=6&border_radius=0" width="62.5%" align="top" alt="GitHub stats"></a><a href="{{ repos }}"><img src="assets/sky/languages.svg" width="37.5%" align="top" alt="Languages by repo: {% for l in languages %}{{ l.name }} {{ l.repos }}{{ ", " if not loop.last }}{% endfor %}"></a><a href="{{ me }}"><img src="https://streak-stats.demolab.com/?user={{ username }}&card_width=860&background=050D17&border=050D17&border_radius=0&ring=FFC58F&fire=FFC58F&currStreakLabel=FFC58F&currStreakNum=FFF7EA&sideNums=FFF7EA&sideLabels=B3C4D1&dates=8FA5B5&stroke=1D3040" width="100%" align="top" alt="GitHub streak"></a>
+{{- strip("graph", me, "Contribution graph") -}}
+<a href="{{ me }}"><img src="https://github-readme-activity-graph.vercel.app/graph?username={{ username }}&bg_color=050d17&color=b3c4d1&title_color=fff7ea&line=ffc58f&point=fff7ea&area=true&area_color=ffc58f&hide_border=true&radius=0&hide_title=true&height=300&grid=false" width="100%" align="top" alt="Contributions over the last month"></a>
+{%- set said %}{% for q in quotes %}{{ q.text }} {{ q.by }}. {% endfor %}{% endset %}
+{{- strip("quote", site, "Thought of the day. " ~ said | trim) }}
+{{- strip("connect", site, "Connect with me") }}
+{{- strip("c-email", "mailto:" ~ email, "Email", "25%") }}
+{{- strip("c-linkedin", "https://" ~ linkedin, "LinkedIn", "25%") }}
+{{- strip("c-portfolio", site, "Portfolio", "25%") }}
+{{- strip("c-github", me, "GitHub", "25%") }}
+{{- strip("closing", site, "") }}</p>

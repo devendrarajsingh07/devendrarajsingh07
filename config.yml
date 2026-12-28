@@ -4,8 +4,28 @@ email: "devendrarajsingh2005@gmail.com"
 website: "devendrarajsingh.netlify.app"
 linkedin: "linkedin.com/in/devendra-raj-singh"
 
-intro: "I'm a third-year B.Tech CSE (AI & ML) student at KIIT, Bhubaneswar, building AI products end to end, from the model to the interface. I was a research intern at NoonRay Energy, working on battery electrochemistry, and I'm a cadet in the NCC Naval Wing, which explains the ship."
+intro: "I'm an AI/ML and full-stack developer in my third year of B.Tech CSE (AI & ML) at KIIT, Bhubaneswar, class of 2028. I build AI products end to end, from the model to the interface. I was a research intern at NoonRay Energy, working on battery electrochemistry, and I'm an NCC Naval Wing cadet with a Grade B certificate, which explains the ship."
 stack: "Languages: Python, TypeScript, JavaScript, Java, C, SQL. Machine learning: PyTorch, OpenCV, YOLOv8, Hugging Face Transformers. Shipping: Docker, Git. Interfaces: React, Next.js, Vite. Services: FastAPI, Node.js, Express. Data: PostgreSQL, SQLite, Redis, Qdrant."
+
+exploring:
+  - "Retrieval-augmented generation and source-grounded answers"
+  - "Digital twins and predictive systems"
+  - "Computer vision for real-time safety analytics"
+  - "Responsible AI: verifiable, traceable outputs"
+
+# Public repos by main language. Update the counts when you add repos.
+languages:
+  - {name: "Python", repos: 6, color: "#3b82c4"}
+  - {name: "JavaScript", repos: 2, color: "#f7d51d"}
+  - {name: "TypeScript", repos: 2, color: "#4fb3ff"}
+  - {name: "HTML", repos: 1, color: "#f0623a"}
+  - {name: "Java", repos: 1, color: "#c98a3c"}
+
+quotes:
+  - {text: "Simplicity is prerequisite for reliability.", by: "Edsger W. Dijkstra"}
+  - {text: "Talk is cheap. Show me the code.", by: "Linus Torvalds"}
+  - {text: "The purpose of computing is insight, not numbers.", by: "Richard Hamming"}
+  - {text: "The best way to predict the future is to invent it.", by: "Alan Kay"}
 
 # The first project gets the large scene; the rest follow in order.
 projects:
