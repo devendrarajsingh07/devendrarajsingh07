@@ -1,7 +1,7 @@
 """Builds the README as edge-to-edge strips that join into one night sky."""
 import os,random,math,cv2,numpy as np,yaml
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-from titles import line,glyphs,title_card,big,mid as mid_,reg,semi,b64
+from titles import ROLE,TAGLINE,line,glyphs,title_card,big,mid as mid_,reg,semi,b64
 from tools import G
 BG="#050d17";OUT="../../assets/sky/";os.makedirs(OUT,exist_ok=True)
 CSS="""<style>.w{animation:w 4s ease-in-out infinite}@keyframes w{0%,100%{opacity:.95}50%{opacity:.12}}
@@ -56,25 +56,41 @@ def hero():
     s=s.replace(f'fill="url(#f)"/>',f'fill="url(#f)"/><rect x="-9" y="534.5" width="1300" height="12" fill="{BG}"/>',1)
     open(OUT+"hero.svg","w").write(s)
     q=s.index('href="data:image/webp')+6;e=s.index('"',q);open(OUT+"hero-still.svg","w").write(s[:q]+"data:image/jpeg;base64,"+b64("renders/hero-still.jpg")+s[e:])
+def mobile_hero():
+    # Keep the full horizon in frame, with the subtitle on opaque sky.
+    W,H=430,330
+    for still in (False,True):
+        src,mime=("hero-still.jpg","jpeg") if still else ("hero.webp","webp")
+        art=f'<image width="430" height="180" y="36" href="data:image/{mime};base64,{b64("renders/"+src)}"/>'
+        art+='<defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#050d17"/><stop offset=".32" stop-color="#050d17" stop-opacity="0"/><stop offset=".73" stop-color="#050d17" stop-opacity="0"/><stop offset="1" stop-color="#050d17"/></linearGradient></defs><rect y="35" width="430" height="182" fill="url(#fade)"/>'
+        art+=stars(W,H,5,((12,10,300,115),(12,207,412,322)),y1=135)
+        if not still:
+            art+=meteors(W,H,3,2,110)
+        for y,t in ((52,"DEVENDRA"),(98,"RAJ SINGH")):
+            art+=line(big,t,39,18,y,"#fff7ea",2)
+        art+=line(semi,ROLE,25,18,230,WARM)
+        art+=para(reg,TAGLINE,24,18,272,W-36,TXT,1.32)[0]
+        save("hero-still-m" if still else "hero-m",W,H,art)
+
 CFG=yaml.safe_load(open("../../config.yml"));INTRO=CFG["intro"]
 def build():
-    hero();cfg=CFG["projects"]
+    hero();mobile_hero();cfg=CFG["projects"]
     for sfx,W in(("",860),("-m",430)):
-        M=W==430;X=24 if M else 56;S=17 if M else 19
+        M=W==430;X=18 if M else 56;S=24 if M else 19
         a,y=para(reg,INTRO,S,X,40,W-2*X,TXT);H=round(y+26)
         save("intro"+sfx,W,H,stars(W,H,1,((X,20,W-X,y+8),),dens=1.3)+meteors(W,H,1,2)+a)
-        for i,t in enumerate(("Email me","LinkedIn","Portfolio")):
-            w=W/2 if i==1 else W/4;save(["email","linkedin","portfolio"][i]+sfx,round(w,2),72,stars(w,72,20+i,((w/2-55,20,w/2+55,50),))+link(t,17 if M else 19,w/2,42))
+        for i,t in enumerate(("Email" if M else "Email me","LinkedIn","Portfolio")):
+            w=W/2 if i==1 else W/4;save(["email","linkedin","portfolio"][i]+sfx,round(w,2),72,stars(w,72,20+i,((w/2-55,20,w/2+55,50),))+link(t,22 if M else 19,w/2,42))
         for n,p in enumerate(cfg):
             k=p["scene"]
             if n==0:
-                h=round(W*670/1600);c,y=para(reg,p["desc"],S,X,h+(62 if M else 66),W-2*X,DIM);H=round(y+20)
-                save(k+sfx,W,H,stars(W,H,40,((0,0,W,h),(X,h,W-X,y+8)),dens=1.4)+meteors(W,H,40,2)+scene(k,0,0,W,h,0)+line(semi,p["name"],28 if not M else 25,X,h+(30 if not M else 28),"#fff7ea")+c)
-                for i,t in enumerate(("Try the live demo","Read the code")):
-                    w=W/2;save(["demo","code"][i]+sfx,w,76,stars(w,76,60+i,((w/2-85,20,w/2+85,52),))+link(t,17 if M else 19,w/2,42))
+                h=round(W*670/1600);c,y=para(reg,p["desc"],S,X,h+(72 if M else 66),W-2*X,TXT if M else DIM);H=round(y+20)
+                save(k+sfx,W,H,stars(W,H,40,((0,0,W,h),(X,h,W-X,y+8)),dens=1.4)+meteors(W,H,40,2)+scene(k,0,0,W,h,0)+line(semi,p["name"],28 if not M else 31,X,h+(30 if not M else 28),"#fff7ea")+c)
+                for i,t in enumerate(("Live demo" if M else "Try the live demo","Read the code")):
+                    w=W/2;save(["demo","code"][i]+sfx,w,76,stars(w,76,60+i,((w/2-85,20,w/2+85,52),))+link(t,22 if M else 19,w/2,42))
             elif M:
-                h=round(W*.54);c,y=para(reg,p["desc"],S,X,h+58,W-2*X,DIM);H=round(y+34)
-                save(k+sfx,W,H,stars(W,H,40+n,((0,0,W,h),(X,h,W-X,y+8)),dens=1.4)+meteors(W,H,40+n,1)+scene(k,0,0,W,h,0)+line(semi,p["name"],23,X,h+28,"#fff7ea")+c)
+                h=round(W*.54);c,y=para(reg,p["desc"],S,X,h+70,W-2*X,TXT if M else DIM);H=round(y+34)
+                save(k+sfx,W,H,stars(W,H,40+n,((0,0,W,h),(X,h,W-X,y+8)),dens=1.4)+meteors(W,H,40+n,1)+scene(k,0,0,W,h,0)+line(semi,p["name"],29,X,h+30,"#fff7ea")+c)
             else:
                 sw,sh=500,270;H=290;L=n%2==1;sx=0 if L else W-sw;tx=sw+14 if L else X;tw=W-sw-14-X if L else W-sw-X-14
                 ls=wrap(reg,p["desc"],17,tw);nl=wrap(semi,p["name"],25,tw);th=len(nl)*31+len(ls)*25.5;y=(H-th)/2+20;t=""
@@ -86,48 +102,67 @@ def build():
 def stack(sfx,W,M):
     tools=[(n,t) for row in G for n,t in row]
     rows=[[g] for g in(tools[0],tools[1],tools[2],tools[3],tools[4],tools[5])] if M else G
-    CW,Z=(96,40) if M else (124,50);o=[];av=[];y=46;n=0
+    CW,Z=(140,52) if M else (124,50);o=[];av=[];y=46;n=0
     for row in rows:
         chunks=[]
         for name,t in row:chunks.append((name,t))
-        lines=[[(name,t[i:i+3]) if i==0 else (None,t[i:i+3]) for i in range(0,len(t),3)] for name,t in chunks][0] if M and len(chunks[0][1])in(6,) else [chunks]
-        lines=[[l] if isinstance(l,tuple) else l for l in lines]
+        if M:
+            name,items=chunks[0]
+            cols=2 if len(items)==4 else 3
+            CW=W/cols
+            lines=[[(name if i==0 else None,items[i:i+cols])] for i in range(0,len(items),cols)]
+        else:
+            lines=[chunks]
         for ln in lines:
             x=(W-sum(len(t) for _,t in ln)*CW)/2;lab=any(q for q,_ in ln)
             if not lab:y-=24
             for name,t in ln:
-                if name:av.append((x+len(t)*CW/2-75,y-14,x+len(t)*CW/2+75,y+10));o.append(line(reg,name,17,x+len(t)*CW/2,y+4,"#a9bfcc",0,.5))
+                if name:av.append((x+len(t)*CW/2-75,y-14,x+len(t)*CW/2+75,y+10));o.append(line(reg,name,22 if M else 17,x+len(t)*CW/2,y+4,"#a9bfcc",0,.5))
                 for f,label in t:
                     i=cv2.imread(f"renders/icons/{f}.png",-1);a=np.argwhere(i[...,3]>8);(tp,l),(b,r)=a.min(0),a.max(0)+1;i=i[tp:b,l:r]
                     s=Z*2/max(i.shape[:2]);i=cv2.resize(i,None,fx=s,fy=s,interpolation=cv2.INTER_AREA);h,w=i.shape[:2];cv2.imwrite("t.webp",i,[cv2.IMWRITE_WEBP_QUALITY,90]);cx=x+CW/2
-                    o.append(f'<image x="{cx-w/4:.1f}" y="{y+22+(Z-h/2)/2:.1f}" width="{w/2}" height="{h/2}" href="data:image/webp;base64,{b64("t.webp")}"/>'+line(semi,label,14.5 if M else 15.5,cx,y+20+Z+22,"#fff7ea",0,.5));av.append((x,y+18,x+CW,y+Z+52));x+=CW;n+=1
-            y+=Z+(84 if M else 90)
+                    o.append(f'<image x="{cx-w/4:.1f}" y="{y+22+(Z-h/2)/2:.1f}" width="{w/2}" height="{h/2}" href="data:image/webp;base64,{b64("t.webp")}"/>'+line(semi,label,20 if M else 15.5,cx,y+20+Z+(30 if M else 22),"#fff7ea",0,.5));av.append((x,y+18,x+CW,y+Z+52));x+=CW;n+=1
+            y+=Z+(98 if M else 90)
     assert n==22
     H=round(y-18);save("stack"+sfx,W,H,stars(W,H,90,av,dens=1.3)+meteors(W,H,90,3)+"".join(o))
-def head(t,W,M,x=None):return line(semi,t,23 if M else 26,x if x is not None else W/2,44,"#fff7ea",0,0 if x is not None else .5)
+def head(t,W,M,x=None):return line(semi,t,30 if M else 26,x if x is not None else W/2,44,"#fff7ea",0,0 if x is not None else .5)
 def exploring(sfx,W,M,X):
-    S,y,o=(17,82,[]) if M else (18,90,[])
+    S,y,o=(24,88,[]) if M else (18,90,[])
     for t in CFG["exploring"]:
         ls=wrap(reg,t,S,W-2*X-22);o.append(f'<circle cx="{X+5}" cy="{y-S*.33:.1f}" r="3.2" fill="{WARM}"/>')
-        for l in ls:o.append(line(reg,l,S,X+22,y,DIM));y+=S*1.45
+        for l in ls:o.append(line(reg,l,S,X+22,y,TXT if M else DIM));y+=S*1.45
         y+=S*.4
     H=round(y+16);save("exploring"+sfx,W,H,stars(W,H,120,((X-4,16,W-X,y),),dens=1.4)+meteors(W,H,120,2)+head("Currently exploring",W,M,X)+"".join(o))
 def heading(name,t,sfx,W,M):
     w=width(semi,t,26)/2+10;save(name+sfx,W,74,stars(W,74,sum(map(ord,name)),((W/2-w,16,W/2+w,56),),dens=1.5)+head(t,W,M))
 def languages():
-    """Sits beside the 535 x 245 stats card at 37.5% to its 62.5%, so the heights match."""
-    W=320;H=round(W*(.625/.375)*(245/535),3);L=CFG["languages"];n=sum(q["repos"] for q in L);R,cx,cy=52,82,136;C=2*math.pi*R;a=0;o=[]
-    for q in L:
-        f=q["repos"]/n;o.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{q["color"]}" stroke-width="17" stroke-dasharray="{max(0,C*f-2.5):.2f} {C:.2f}" transform="rotate({a*360-90:.2f} {cx} {cy})"/>');a+=f
-    y=cy-(len(L)-1)*13+5
-    for q in L:o.append(f'<circle cx="172" cy="{y-5:.1f}" r="5" fill="{q["color"]}"/>'+line(reg,q["name"],15,186,y,"#b3c4d1")+line(semi,str(q["repos"]),15,296,y,"#fff7ea",0,1));y+=26
-    save("languages",W,H,stars(W,H,130,((10,4,312,H-6),),dens=1.5)+line(semi,"Languages by repo",17,20,25,"#fff7ea")+"".join(o))
+    # One shared scale, with enough room for labels even on small phones.
+    langs=CFG["languages"]
+    total=sum(item["repos"] for item in langs)
+    for suffix,W in (("",860),("-m",430)):
+        mobile=bool(suffix)
+        left=18 if mobile else 56
+        size=23 if mobile else 19
+        step=47 if mobile else 37
+        H=128+len(langs)*step
+        body=head("GitHub activity",W,mobile,left)
+        body+=line(reg,"Primary language by repository",size,left,87,DIM)
+        start=left+(138 if mobile else 152)
+        end=W-left-48
+        for i,item in enumerate(langs):
+            y=136+i*step
+            body+=line(semi,item["name"],size,left,y,TXT)
+            for fraction,color in ((1,"#1c3042"),(item["repos"]/total,item["color"])):
+                body+=f'<rect x="{start}" y="{y-14}" width="{(end-start)*fraction:.2f}" height="12" rx="6" fill="{color}"/>'
+            body+=line(semi,str(item["repos"]),size,W-left,y,WARM,0,1)
+        save("languages"+suffix,W,H,stars(W,H,130,((left-6,10,W-left+6,H-12),))+body)
+        save("details"+suffix,W,76,link("View detailed stats",size,W/2,42))
 def quotes(sfx,W,M,X):
-    S=21 if M else 26;Q=CFG["quotes"];D=10*len(Q);p=100/len(Q);o=[];mx=0
+    S=25 if M else 26;Q=CFG["quotes"];D=10*len(Q);p=100/len(Q);o=[];mx=0
     for i,q in enumerate(Q):
         ls=wrap(mid_,"\u201c"+q["text"]+"\u201d",S,W-2*X);y=100;t=""
         for l in ls:t+=line(mid_,l,S,W/2,y,"#fff7ea",0,.5);y+=S*1.4
-        t+=line(reg,q["by"],16,W/2,y+4,WARM,0,.5);mx=max(mx,y+4);o.append(f'<g class="q{" f" if i==0 else ""}" style="animation-delay:{i*10-1}s">{t}</g>')
+        t+=line(reg,q["by"],21 if M else 16,W/2,y+4,WARM,0,.5);mx=max(mx,y+4);o.append(f'<g class="q{" f" if i==0 else ""}" style="animation-delay:{i*10-1}s">{t}</g>')
     H=round(mx+34);css=f'<style>.q{{opacity:0;animation:q {D}s linear infinite}}@keyframes q{{0%{{opacity:0}}{p*.07:.2f}%{{opacity:1}}{p*.93:.2f}%{{opacity:1}}{p:.2f}%,100%{{opacity:0}}}}@media(prefers-reduced-motion:reduce){{.q{{animation:none}}.f{{opacity:1}}}}</style>'
     save("quote"+sfx,W,H,css+stars(W,H,140,((X,14,W-X,H-20),),dens=1.5)+meteors(W,H,140,2)+head("Thought of the day",W,M)+"".join(o))
 ICON=dict(mail='<rect x="-11" y="-8" width="22" height="16" rx="2.5"/><path d="M-10.5-6.5 0 2l10.5-8.5"/>',
@@ -136,7 +171,7 @@ def connect(sfx,W,M):
     w=W/4
     for i,(n,t,k) in enumerate((("c-email","Email","mail"),("c-linkedin","LinkedIn",None),("c-portfolio","Portfolio","web"),("c-github","GitHub","code"))):
         c=w/2;g=f'<g transform="translate({c} 34)" fill="none" stroke="{WARM}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</g>' if k else line(big,"in",19,c,41,WARM,0,.5)
-        save(n+sfx,w,102,stars(w,102,150+i,((c-46,2,c+46,94),),dens=1.4)+f'<circle cx="{c}" cy="34" r="24" fill="#0c1c2b" stroke="{WARM}" stroke-opacity=".45"/>'+g+line(semi,t,14.5 if M else 15.5,c,82,"#fff7ea",0,.5))
+        save(n+sfx,w,102,stars(w,102,150+i,((c-46,2,c+46,94),),dens=1.4)+f'<circle cx="{c}" cy="34" r="24" fill="#0c1c2b" stroke="{WARM}" stroke-opacity=".45"/>'+g+line(semi,t,20 if M else 15.5,c,82,"#fff7ea",0,.5))
 def closing(sfx,W,M):
     """The ship sails off, dissolving upward into the sky."""
     im=cv2.imread("renders/closing.jpg")[960:];sc=1290
