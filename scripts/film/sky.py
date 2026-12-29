@@ -44,11 +44,19 @@ def scene(k,x,y,w,h,i):
     """A project scene whose edges dissolve into the sky."""
     im=cv2.imread(f"renders/scenes/{k}.jpg");px=min(im.shape[1],int(w*2));im=cv2.resize(im,(px,int(px*h/w)),interpolation=cv2.INTER_AREA)
     cv2.imwrite("t.webp",im,[cv2.IMWRITE_WEBP_QUALITY,86])
-    fx,fy=w*.12,h*.17
-    return f'''<defs><linearGradient id="a{i}"><stop offset="0" stop-color="#000"/><stop offset=".13" stop-color="#fff"/><stop offset=".87" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    # Fit the dashboard to the available width without stretching the original scene.
+    wide=k in ("battery","mghsis","digital-twin")
+    zoom=1.14 if wide else (1.36 if w==430 else 1)
+    image_w=w*zoom
+    image_h=image_w*(670/1600 if k=="subtrack" else .54)
+    image_x=x+(w-image_w)/2
+    image_y=y+(h-image_h)/2
+    effect='style="filter:brightness(1.65) saturate(1.25)"' if k=="battery" else ""
+    edge=.055 if zoom>1 else .13
+    return f'''<defs><linearGradient id="a{i}"><stop offset="0" stop-color="#000"/><stop offset="{edge}" stop-color="#fff"/><stop offset="{1-edge}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <linearGradient id="b{i}" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <mask id="p{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#a{i})"/></mask><mask id="q{i}"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#b{i})"/></mask></defs>
-<g mask="url(#p{i})"><image mask="url(#q{i})" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" href="data:image/webp;base64,{b64("t.webp")}"/></g>'''
+<g mask="url(#p{i})"><image {effect} mask="url(#q{i})" x="{image_x}" y="{image_y}" width="{image_w}" height="{image_h}" preserveAspectRatio="none" href="data:image/webp;base64,{b64("t.webp")}"/></g>'''
 def hero():
     s=title_card("renders/hero.webp","image/webp")
     extra=stars(1280,536,5,((60,70,730,295),),0,.7,170)+meteors(1280,536,3,3,240)
@@ -77,19 +85,20 @@ def build():
     hero();mobile_hero();cfg=CFG["projects"]
     for sfx,W in(("",860),("-m",430)):
         M=W==430;X=18 if M else 56;S=24 if M else 19
-        a,y=para(reg,INTRO,S,X,40,W-2*X,TXT);H=round(y+26)
+        a,y=para(reg,CFG.get("mobile_intro",INTRO) if M else INTRO,S,X,40,W-2*X,TXT);H=round(y+26)
         save("intro"+sfx,W,H,stars(W,H,1,((X,20,W-X,y+8),),dens=1.3)+meteors(W,H,1,2)+a)
         for i,t in enumerate(("Email" if M else "Email me","LinkedIn","Portfolio")):
             w=W/2 if i==1 else W/4;save(["email","linkedin","portfolio"][i]+sfx,round(w,2),72,stars(w,72,20+i,((w/2-55,20,w/2+55,50),))+link(t,22 if M else 19,w/2,42))
         for n,p in enumerate(cfg):
             k=p["scene"]
+            desc=p.get("mobile_desc",p["desc"]) if M else p["desc"]
             if n==0:
-                h=round(W*670/1600);c,y=para(reg,p["desc"],S,X,h+(72 if M else 66),W-2*X,TXT if M else DIM);H=round(y+20)
+                h=round(W*670/1600);c,y=para(reg,desc,S,X,h+(72 if M else 66),W-2*X,TXT if M else DIM);H=round(y+20)
                 save(k+sfx,W,H,stars(W,H,40,((0,0,W,h),(X,h,W-X,y+8)),dens=1.4)+meteors(W,H,40,2)+scene(k,0,0,W,h,0)+line(semi,p["name"],28 if not M else 31,X,h+(30 if not M else 28),"#fff7ea")+c)
                 for i,t in enumerate(("Live demo" if M else "Try the live demo","Read the code")):
                     w=W/2;save(["demo","code"][i]+sfx,w,76,stars(w,76,60+i,((w/2-85,20,w/2+85,52),))+link(t,22 if M else 19,w/2,42))
             elif M:
-                h=round(W*.54);c,y=para(reg,p["desc"],S,X,h+70,W-2*X,TXT if M else DIM);H=round(y+34)
+                h=round(W*(.42 if k in ("battery","digital-twin","mghsis") else .54));c,y=para(reg,desc,S,X,h+70,W-2*X,TXT if M else DIM);H=round(y+22)
                 save(k+sfx,W,H,stars(W,H,40+n,((0,0,W,h),(X,h,W-X,y+8)),dens=1.4)+meteors(W,H,40+n,1)+scene(k,0,0,W,h,0)+line(semi,p["name"],29,X,h+30,"#fff7ea")+c)
             else:
                 sw,sh=500,270;H=290;L=n%2==1;sx=0 if L else W-sw;tx=sw+14 if L else X;tw=W-sw-14-X if L else W-sw-X-14
@@ -99,6 +108,7 @@ def build():
                 save(k+sfx,W,H,stars(W,H,40+n,((sx,8,sx+sw,sh),(tx,(H-th)/2-8,tx+tw,y)),dens=1.7)+meteors(W,H,40+n,2)+scene(k,sx,10,sw,sh,0)+t)
         stack(sfx,W,M);exploring(sfx,W,M,X);heading("graph","Contribution graph",sfx,W,M);quotes(sfx,W,M,X);heading("connect","Connect with me",sfx,W,M);connect(sfx,W,M);closing(sfx,W,M)
     languages()
+    save("month-m",430,62,head("Last 30 days",430,True))
 def stack(sfx,W,M):
     tools=[(n,t) for row in G for n,t in row]
     rows=[[g] for g in(tools[0],tools[1],tools[2],tools[3],tools[4],tools[5])] if M else G
@@ -115,14 +125,14 @@ def stack(sfx,W,M):
             lines=[chunks]
         for ln in lines:
             x=(W-sum(len(t) for _,t in ln)*CW)/2;lab=any(q for q,_ in ln)
-            if not lab:y-=24
+            if not lab:y-=15
             for name,t in ln:
                 if name:av.append((x+len(t)*CW/2-75,y-14,x+len(t)*CW/2+75,y+10));o.append(line(reg,name,22 if M else 17,x+len(t)*CW/2,y+4,"#a9bfcc",0,.5))
                 for f,label in t:
                     i=cv2.imread(f"renders/icons/{f}.png",-1);a=np.argwhere(i[...,3]>8);(tp,l),(b,r)=a.min(0),a.max(0)+1;i=i[tp:b,l:r]
                     s=Z*2/max(i.shape[:2]);i=cv2.resize(i,None,fx=s,fy=s,interpolation=cv2.INTER_AREA);h,w=i.shape[:2];cv2.imwrite("t.webp",i,[cv2.IMWRITE_WEBP_QUALITY,90]);cx=x+CW/2
                     o.append(f'<image x="{cx-w/4:.1f}" y="{y+22+(Z-h/2)/2:.1f}" width="{w/2}" height="{h/2}" href="data:image/webp;base64,{b64("t.webp")}"/>'+line(semi,label,20 if M else 15.5,cx,y+20+Z+(30 if M else 22),"#fff7ea",0,.5));av.append((x,y+18,x+CW,y+Z+52));x+=CW;n+=1
-            y+=Z+(98 if M else 90)
+            y+=Z+(83 if M else 90)
     assert n==22
     H=round(y-18);save("stack"+sfx,W,H,stars(W,H,90,av,dens=1.3)+meteors(W,H,90,3)+"".join(o))
 def head(t,W,M,x=None):return line(semi,t,30 if M else 26,x if x is not None else W/2,44,"#fff7ea",0,0 if x is not None else .5)
@@ -135,8 +145,8 @@ def exploring(sfx,W,M,X):
     H=round(y+16);save("exploring"+sfx,W,H,stars(W,H,120,((X-4,16,W-X,y),),dens=1.4)+meteors(W,H,120,2)+head("Currently exploring",W,M,X)+"".join(o))
 def heading(name,t,sfx,W,M):
     if M and name=="graph":
-        body=head("Last 30 days",W,M)+link("Open full graph",22,W/2,84)
-        save(name+sfx,W,108,stars(W,108,131,((72,6,358,102),))+body)
+        body=link("Open contribution graph",23,W/2,42)
+        save(name+sfx,W,76,stars(W,76,131,((72,6,358,62),))+body)
         return
     w=width(semi,t,26)/2+10;save(name+sfx,W,74,stars(W,74,sum(map(ord,name)),((W/2-w,16,W/2+w,56),),dens=1.5)+head(t,W,M))
 def languages():
@@ -159,7 +169,7 @@ def languages():
             for fraction,color in ((1,"#1c3042"),(item["repos"]/total,item["color"])):
                 body+=f'<rect x="{start}" y="{y-14}" width="{(end-start)*fraction:.2f}" height="12" rx="6" fill="{color}"/>'
             body+=line(semi,str(item["repos"]),size,W-left,y,WARM,0,1)
-        save("languages"+suffix,W,H,stars(W,H,130,((left-6,10,W-left+6,H-12),))+body)
+        save("repo-bars"+suffix,W,H,stars(W,H,130,((left-6,10,W-left+6,H-12),))+body)
         save("details"+suffix,W,76,link("View detailed stats",size,W/2,42))
 def quotes(sfx,W,M,X):
     S=25 if M else 26;Q=CFG["quotes"];D=10*len(Q);p=100/len(Q);o=[];mx=0

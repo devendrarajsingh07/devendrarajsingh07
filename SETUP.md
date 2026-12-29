@@ -23,8 +23,10 @@ remove or swap its image in `README.template`. The language counts are set by
 hand in `config.yml`.
 
 At widths up to 700px the profile uses the larger type in the `-m` strips,
-a narrower live streak card and a separate mobile title layout. Both title
+shorter project summaries, a narrower live streak card and a separate mobile title layout. Both title
 layouts have a still version for visitors who prefer reduced motion.
+The chart opens at full size from a link on phones to avoid illegible axes.
+The README build versions each local SVG URL by content to avoid stale images.
 The language bars show the share of repositories with each primary language.
 
 ## Change the tech stack
