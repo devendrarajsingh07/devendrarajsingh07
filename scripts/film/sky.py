@@ -69,7 +69,7 @@ def mobile_hero():
         for y,t in ((52,"DEVENDRA"),(98,"RAJ SINGH")):
             art+=line(big,t,39,18,y,"#fff7ea",2)
         art+=line(semi,ROLE,25,18,230,WARM)
-        art+=para(reg,TAGLINE,24,18,272,W-36,TXT,1.32)[0]
+        art+=para(reg,TAGLINE,24,18,272,294,TXT,1.32)[0]
         save("hero-still-m" if still else "hero-m",W,H,art)
 
 CFG=yaml.safe_load(open("../../config.yml"));INTRO=CFG["intro"]
@@ -134,6 +134,10 @@ def exploring(sfx,W,M,X):
         y+=S*.4
     H=round(y+16);save("exploring"+sfx,W,H,stars(W,H,120,((X-4,16,W-X,y),),dens=1.4)+meteors(W,H,120,2)+head("Currently exploring",W,M,X)+"".join(o))
 def heading(name,t,sfx,W,M):
+    if M and name=="graph":
+        body=head("Last 30 days",W,M)+link("Open full graph",22,W/2,84)
+        save(name+sfx,W,108,stars(W,108,131,((72,6,358,102),))+body)
+        return
     w=width(semi,t,26)/2+10;save(name+sfx,W,74,stars(W,74,sum(map(ord,name)),((W/2-w,16,W/2+w,56),),dens=1.5)+head(t,W,M))
 def languages():
     # One shared scale, with enough room for labels even on small phones.
